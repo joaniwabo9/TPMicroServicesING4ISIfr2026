@@ -1,0 +1,26 @@
+# Build outputs (Maven)
+target/
+*.class
+
+# Build outputs (Angular / Node)
+node_modules/
+dist/
+.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Freebuff
+.freebuff/
+
+# Logs and crash dumps
+*.log
+*.log.err
+hs_err_pid*.log
+replay_pid*.log
+
+# OS files
+Thumbs.db
+.DS_Store

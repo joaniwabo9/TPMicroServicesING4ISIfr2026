@@ -1,0 +1,45 @@
+<div class="container">
+  <h2>Calculatrice Microservices</h2>
+
+  <div class="form-group">
+    <label for="a">Nombre a :</label>
+    <input id="a" type="number" [(ngModel)]="a" />
+  </div>
+
+  <div class="form-group">
+    <label for="b">Nombre b :</label>
+    <input id="b" type="number" [(ngModel)]="b" />
+  </div>
+
+  <div class="form-group">
+    <label for="operation">Opération :</label>
+    <select id="operation" [(ngModel)]="selectedOperation">
+      <option *ngFor="let op of operations" [value]="op.value">
+        {{ op.label }}
+      </option>
+    </select>
+  </div>
+
+  <button (click)="calculate()">Calculer</button>
+
+  <hr>
+
+  <div *ngIf="errorMsg" class="error">
+    <strong>❌ {{ errorMsg }}</strong>
+  </div>
+
+  <div *ngIf="result !== null && !errorMsg">
+    <h3>{{ resultLabel }}</h3>
+    
+    <div *ngIf="!isComposite()" class="result-simple">
+      <p class="result-value">{{ result }}</p>
+    </div>
+
+    <div *ngIf="isComposite()" class="result-composite">
+      <p><strong>Addition :</strong> {{ result.addition }}</p>
+      <p><strong>Soustraction :</strong> {{ result.soustraction }}</p>
+      <p><strong>Multiplication :</strong> {{ result.multiplication }}</p>
+      <p><strong>Division :</strong> {{ result.division }}</p>
+    </div>
+  </div>
+</div>

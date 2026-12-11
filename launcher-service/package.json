@@ -1,0 +1,9 @@
+{
+  "name": "launcher-service",
+  "version": "1.0.0",
+  "description": "Local launcher that starts and stops the TP1 microservices",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
